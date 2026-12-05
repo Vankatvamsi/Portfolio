@@ -249,8 +249,10 @@ export const CERTIFICATIONS = [
     issuer: "IIT Kanpur",
     duration: "July–October 2026 • 12-week course",
     status: "Certificate awarded",
-    verificationUrl: null, // Add your NPTEL verification URL here when ready
-    certificateImage: null, // Place image in public/ and set path e.g. "/certs/nptel-dsa.png"
+    credentialId: "NPTEL26CS146S473303933",
+    verificationUrl: null,
+    certificateImage: null,
+    certificatePdf: `${import.meta.env.BASE_URL}certs/nptel-dsa.pdf`,
   },
 ];
 

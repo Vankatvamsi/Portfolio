@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Award, ExternalLink, Image as ImageIcon, CheckCircle2 } from "lucide-react";
+import { Award, ExternalLink, FileText, Image as ImageIcon, CheckCircle2 } from "lucide-react";
 import SectionHeader from "./SectionHeader";
 import { CERTIFICATIONS } from "../data/portfolioData";
 
@@ -49,13 +49,30 @@ export default function Certifications() {
               </div>
 
               {/* Certificate Preview / Verification Slot */}
-              <div className="mt-6 pt-5 border-t border-[#E7E5E4]/80">
+              <div className="mt-6 pt-5 border-t border-[#E7E5E4]/80 space-y-3">
+                {cert.credentialId && (
+                  <p className="font-mono text-xs text-[#52525B]">
+                    Roll No: <span className="font-semibold text-[#18181B]">{cert.credentialId}</span>
+                  </p>
+                )}
+
                 {cert.certificateImage ? (
                   <img
                     src={cert.certificateImage}
                     alt={`${cert.title} certificate`}
-                    className="mb-3 h-36 w-full rounded-xl object-cover border border-[#E7E5E4]"
+                    className="h-36 w-full rounded-xl object-cover border border-[#E7E5E4]"
                   />
+                ) : cert.certificatePdf ? (
+                  <a
+                    href={cert.certificatePdf}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl border border-[#18181B] bg-[#18181B] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:border-[#EA580C] hover:bg-[#EA580C]"
+                  >
+                    <FileText className="h-4 w-4" />
+                    <span>View Certificate (PDF)</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
                 ) : (
                   <div className="flex items-center gap-2.5 rounded-xl border border-dashed border-[#D6D3D1] bg-white/80 px-3.5 py-2.5 text-xs text-[#71717A]">
                     <ImageIcon className="h-4 w-4 shrink-0 text-[#A1A1AA]" />
@@ -71,7 +88,7 @@ export default function Certifications() {
                     href={cert.verificationUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#18181B] hover:text-[#EA580C]"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#18181B] hover:text-[#EA580C]"
                   >
                     Verify Certificate
                     <ExternalLink className="h-3.5 w-3.5" />
