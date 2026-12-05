@@ -252,15 +252,6 @@ export const CERTIFICATIONS = [
     verificationUrl: null, // Add your NPTEL verification URL here when ready
     certificateImage: null, // Place image in public/ and set path e.g. "/certs/nptel-dsa.png"
   },
-  {
-    id: "learntube-java",
-    title: "Java Programming Course",
-    issuer: "LearnTube",
-    duration: "Course Completed",
-    status: "Certificate",
-    verificationUrl: null, // Add your LearnTube verification URL here when ready
-    certificateImage: null, // Place image in public/ and set path e.g. "/certs/learntube-java.png"
-  },
 ];
 
 export const ACHIEVEMENTS = [
